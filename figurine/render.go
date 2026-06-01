@@ -103,18 +103,11 @@ func parseFIGletFont(r io.Reader) (figletFont, error) {
 
 func readGlyph(scanner *bufio.Scanner, height int) ([]string, error) {
 	glyph := make([]string, height)
-	width := 0
 	for i := range glyph {
 		if !scanner.Scan() {
 			return nil, scanner.Err()
 		}
 		glyph[i] = fontRowString(trimFIGletEndmark(scanner.Bytes()))
-		if len(glyph[i]) > width {
-			width = len(glyph[i])
-		}
-	}
-	for i := range glyph {
-		glyph[i] += strings.Repeat(" ", width-len(glyph[i]))
 	}
 	return glyph, nil
 }

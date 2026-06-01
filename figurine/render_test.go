@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestRenderFIGletPadsShortGlyphRows(t *testing.T) {
+func TestRenderFIGletPreservesGlyphRowWidths(t *testing.T) {
 	font := testFont(map[rune][]string{
 		'A': {"A", "A", "A"},
 		'-': {"", "--", ""},
@@ -22,7 +22,7 @@ func TestRenderFIGletPadsShortGlyphRows(t *testing.T) {
 		t.Fatalf("render FIGlet: %v", err)
 	}
 
-	want := "A  B\nA--B\nA  B\n"
+	want := "AB\nA--B\nAB\n"
 	if got != want {
 		t.Fatalf("rendered output = %q, want %q", got, want)
 	}

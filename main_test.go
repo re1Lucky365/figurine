@@ -94,22 +94,34 @@ func TestListAvailableFontsHidesLegacyAliases(t *testing.T) {
 			t.Fatalf("font list does not contain %q", want)
 		}
 	}
-	for _, unwanted := range []string{"3d.flf", "amc3line.flf", "bigchief.flf", "broadway_kb.flf"} {
+	for _, unwanted := range []string{"dotmatrix.flf", "drpepper.flf", "usaflag.flf"} {
 		if strings.Contains(output, unwanted) {
 			t.Fatalf("font list contains legacy alias %q", unwanted)
 		}
 	}
 }
 
-func TestDecorateAcceptsLegacyFontAliases(t *testing.T) {
+func TestDecorateAcceptsIdenticalFontAliases(t *testing.T) {
 	var stdout bytes.Buffer
 
-	err := decorate(&stdout, "hello", "amc3line.flf", true)
+	err := decorate(&stdout, "hello", "dotmatrix.flf", true)
 	if err != nil {
-		t.Fatalf("decorate with legacy font alias: %v", err)
+		t.Fatalf("decorate with identical font alias: %v", err)
 	}
-	if !strings.Contains(stdout.String(), "Font: AMC 3 Line.flf\n") {
+	if !strings.Contains(stdout.String(), "Font: Dot Matrix.flf\n") {
 		t.Fatalf("visual output did not use canonical font name: %q", stdout.String())
+	}
+}
+
+func TestDecoratePreservesDistinctSimilarFontNames(t *testing.T) {
+	var stdout bytes.Buffer
+
+	err := decorate(&stdout, "hello", "3d.flf", true)
+	if err != nil {
+		t.Fatalf("decorate with distinct similar font name: %v", err)
+	}
+	if !strings.Contains(stdout.String(), "Font: 3d.flf\n") {
+		t.Fatalf("visual output did not preserve font name: %q", stdout.String())
 	}
 }
 
